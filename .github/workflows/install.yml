@@ -1,0 +1,21 @@
+name: install
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tap:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - name: brew install from the public tap
+        run: |
+          set -euo pipefail
+          brew install ammarfarooqi/wolfmux/wolfmux
+          brew test ammarfarooqi/wolfmux/wolfmux
+          teamctl --version
